@@ -56,18 +56,18 @@ bouton `[*3]` lorsque l'écran affiche `3748` n'aura aucun effet.
         </div>
         <div style="display: flex; flex-direction: column">
             <div style="display: flex; flex-direction: row">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[7]" onclick="append_7();">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[x3]" onclick="times_3();">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[/2]" onclick="half();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[7]" onclick="append_7();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[x3]" onclick="times_3();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[/2]" onclick="half();">
             </div>
             <div style="display: flex; flex-direction: row">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[7→3]" onclick="substitute();">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[rev]" onclick="reverse();">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[sort]" onclick="sort();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[7→3]" onclick="substitute();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[rev]" onclick="reverse();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[sort]" onclick="sort();">
             </div>
             <div style="display: flex; flex-direction: row">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[oct]" onclick="octal();">
-                <input style="width: 100%; margin-left: 4px; margin-right: 4px;" id="submit" class="input-submit" type="button" value="[←]" onclick="backspace();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[oct]" onclick="octal();">
+                <input style="width: 100%; margin-left: 4px; margin-right: 4px; font-family: monospace;" id="submit" class="input-submit" type="button" value="[←]" onclick="backspace();">
             </div>
         </div>
     </div>
