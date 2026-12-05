@@ -48,7 +48,7 @@ Toute pression sur l'un des boutons qui résulterait en un nombre **ne pouvant p
 être affiché** n'est simplement **pas pris en compte**. Par exemple, appuyer sur le
 bouton `[*3]` lorsque l'écran affiche `3748` n'aura aucun effet.
 
-!!! example Tester le micro-onde
+!!! example "Tester le micro-onde"
     <div class="challenge-input">
         <label for="microwave_display">Réponse</label>
         <div class="info-input-div">
