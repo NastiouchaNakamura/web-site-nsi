@@ -50,7 +50,7 @@ bouton `[*3]` lorsque l'écran affiche `3748` n'aura aucun effet.
 
 !!! example "Tester le micro-onde"
     <div class="challenge-input">
-        <label for="microwave_display">Réponse</label>
+        <label for="microwave_display">Affichage</label>
         <div class="info-input-div">
             <input type="text" id="microwave_display" class="info-input-input" spellcheck="false" value="0" disabled>
         </div>
