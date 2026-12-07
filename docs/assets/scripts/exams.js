@@ -42,6 +42,36 @@ function fetch_controles() {
     }).catch(() => document.getElementById("table_details_icon").className = "icon-error icon-color-orange");
 }
 
+function fetch_bac() {
+    fetch(`${API_URL}bac/`, {
+        method: "GET",
+        headers: { "Accept": "application/json" }
+    }).then(response => {
+        if (response.status == 200) {
+            response.json().then(json => {
+                json.data.values.forEach(exam => {
+                    controles.push({
+                        id: exam.id,
+                        titre: exam.title,
+                        niveau: false,
+                        theme: exam.theme,
+                        contenu: exam.skills.values,
+                        pdf: exam.subjects.values.map(
+                            s => s.has_correction ?
+                                { nom: s.id, url: `${API_URL}bac/?id=${s.id}`, cor_url: `${API_URL}bac/?id=${s.id}-c` } :
+                                { nom: s.id, url: `${API_URL}bac/?id=${s.id}` }
+                        )
+                    });
+                });
+
+                filter_controles(controles);
+            });
+        } else {
+            document.getElementById("table_details_icon").className = "icon-error icon-color-orange";
+        }
+    }).catch(() => document.getElementById("table_details_icon").className = "icon-error icon-color-orange");
+}
+
 function format_table(controles) {
     let table_element = document.getElementsByTagName("table")[0];
     let tbody_element = table_element.children[1];
@@ -53,15 +83,17 @@ function format_table(controles) {
         let id_td_element = document.createElement("td");
         id_td_element.innerText = controles[i].id;
         tr_element.appendChild(id_td_element);
-        let niveau_td_element = document.createElement("td");
-        if (controles[i].niveau == 2) {
-            niveau_td_element.innerHTML = "2<sup>nde</sup>";
-        } else if (controles[i].niveau == 1) {
-            niveau_td_element.innerHTML = "1<sup>ère</sup>";
-        } else {
-            niveau_td_element.innerHTML = "T<sup>ale</sup>";
+        if (controles[i].niveau !== false) {
+            let niveau_td_element = document.createElement("td");
+            if (controles[i].niveau == 2) {
+                niveau_td_element.innerHTML = "2<sup>nde</sup>";
+            } else if (controles[i].niveau == 1) {
+                niveau_td_element.innerHTML = "1<sup>ère</sup>";
+            } else {
+                niveau_td_element.innerHTML = "T<sup>ale</sup>";
+            }
+            tr_element.appendChild(niveau_td_element);
         }
-        tr_element.appendChild(niveau_td_element);
         let theme_td_element = document.createElement("td");
         theme_td_element.innerHTML = themes[controles[i].theme].replace(" - ", "<br>");
         tr_element.appendChild(theme_td_element);
@@ -101,7 +133,7 @@ function filter_controles(controles) {
         filtered_controles = filtered_controles.filter(c => level_select_element.value == 'all' || c.niveau == parseInt(level_select_element.value));
     
     let theme_select_element = document.getElementById("theme_select");
-    if (level_select_element != null)
+    if (theme_select_element != null)
         filtered_controles = filtered_controles.filter(c => theme_select_element.value == 'all' || c.theme == parseInt(theme_select_element.value));
 
     format_table(filtered_controles);
